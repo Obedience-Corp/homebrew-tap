@@ -1,7 +1,7 @@
 # Signing mode: ad-hoc
 cask "obey-voice-app" do
-  version "0.8.0"
-  sha256 "66a28fef7947bddd72c6e22880f53e0df745a9e399c3cc6b557d7f4ada8d5a10"
+  version "0.8.1"
+  sha256 "34f62c58dab28959aa10950f6f22550db4b1ed458a98b25f1b64225999aab085"
 
   url "https://github.com/Obedience-Corp/obey-voice/releases/download/v#{version}/obey-voice-app-v#{version}-macos-arm64.zip"
   name "Obey Voice Agent"
