@@ -3,18 +3,18 @@ class ObeyVoice < Formula
   desc "Voice assistant for AI coding with local speech models"
   homepage "https://github.com/Obedience-Corp/obey-voice"
   if OS.mac?
-    url "https://github.com/Obedience-Corp/obey-voice/releases/download/v0.8.0/obey-voice-v0.8.0-macos-arm64.tar.gz"
-    sha256 "00d7b0990b3bf828e86187790a3009255c375b76aadaa7efd60d6517c4217bb1"
+    url "https://github.com/Obedience-Corp/obey-voice/releases/download/v0.8.1/obey-voice-v0.8.1-macos-arm64.tar.gz"
+    sha256 "70365367c0d8be2672ce4a6e3738e7b2c723322c1b157c01337689a6f4846760"
   else
-    url "https://github.com/Obedience-Corp/obey-voice/releases/download/v0.8.0/obey-voice-v0.8.0-linux-amd64.tar.gz"
-    sha256 "197ed6b489655e2d91c640faace7eaa95dc4a4eb64547992c9f0491870248b1b"
+    url "https://github.com/Obedience-Corp/obey-voice/releases/download/v0.8.1/obey-voice-v0.8.1-linux-amd64.tar.gz"
+    sha256 "925188f707c4c35c519c07986351079f6c50abcb5f0c24becc495a5bc236ed5d"
   end
   license "AGPL-3.0-only"
 
   bottle do
-    root_url "https://github.com/Obedience-Corp/homebrew-tap/releases/download/obey-voice-v0.8.0"
-    sha256 cellar: :any, arm64_sequoia: "f5f9ee9decc7bec1fd27aefd93b737e6a8f9c5d6c36ffbd36b2e7d57aacd263e"
-    sha256 cellar: :any, x86_64_linux:  "2babc54209dded0aaa0f108cf2825eca0cb5b13eb8fc513e56bf318e70e6b20b"
+    root_url "https://github.com/Obedience-Corp/homebrew-tap/releases/download/obey-voice-v0.8.1"
+    sha256 cellar: :any, arm64_sequoia: "7bddd96a8088f5e3a7cd0c22f628528c6d0c2c806397b32db02319e8c7ea6aa6"
+    sha256 cellar: :any, x86_64_linux:  "6097d8967ec07f5caa2b1315d2480445af7dd2bb42dad9c5e0b6899dd684c4a8"
   end
 
   pour_bottle? do
