@@ -106,8 +106,15 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: '1'
           HOMEBREW_NO_ANALYTICS: '1'
           GH_TOKEN: ${{ github.token }}
-          RELEASE_MODE: ${{ inputs.mode || 'build' }}
-        run: python3 scripts/verify-obey-voice.py --mode "$RELEASE_MODE" --staged "$GITHUB_WORKSPACE/staged-bottles" --output "$GITHUB_WORKSPACE/bottle-evidence"
+          RELEASE_MODE: ${{ inputs.mode }}
+        run: |
+          # A rebuilt bottle never matches a published checksum, so a change made
+          # between releases is tested against the published bottle.
+          if [[ -z "$RELEASE_MODE" ]]; then
+            RELEASE_MODE=build
+            if grep -q '^  bottle do$' Formula/obey-voice.rb; then RELEASE_MODE=public; fi
+          fi
+          python3 scripts/verify-obey-voice.py --mode "$RELEASE_MODE" --staged "$GITHUB_WORKSPACE/staged-bottles" --output "$GITHUB_WORKSPACE/bottle-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
