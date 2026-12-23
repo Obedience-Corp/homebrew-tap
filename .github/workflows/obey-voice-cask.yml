@@ -28,6 +28,9 @@ concurrency:
 
 jobs:
   cask:
+    # Release PRs are already checked by the run the release script dispatches.
+    if: >-
+      ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'release/obey-voice-app-v')) }}
     runs-on: macos-15
     timeout-minutes: 30
     steps:
