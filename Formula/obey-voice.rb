@@ -11,6 +11,12 @@ class ObeyVoice < Formula
   end
   license "AGPL-3.0-only"
 
+  bottle do
+    root_url "https://github.com/Obedience-Corp/homebrew-tap/releases/download/obey-voice-v0.9.0"
+    sha256 cellar: :any, arm64_sequoia: "f840a88ced3c0135b19ae118909dd77e4576ca3c89f362324d2d9af85b65787d"
+    sha256 cellar: :any, x86_64_linux:  "b08d0d0a00fd84d39d2d31c56e60ecb17c816e313e2500579b47c4ab0913d39b"
+  end
+
   pour_bottle? do
     reason "Obey Voice requires glibc 2.39 or newer on Linux (Ubuntu 24.04 or newer)"
     satisfy { !OS.linux? || OS::Linux::Glibc.system_version >= "2.39" }
